@@ -1,0 +1,27 @@
+[project]
+name = "aavl"
+version = "0.1.0"
+description = "Measuring brand visibility in AI answers: panels, intervals, engine-update detection and causal lift"
+requires-python = ">=3.11"
+dependencies = ["numpy>=2.0", "scipy>=1.13", "scikit-learn>=1.5", "pandas>=2.2", "fastapi>=0.110", "pydantic>=2.6", "uvicorn>=0.29"]
+
+[project.optional-dependencies]
+aws = ["boto3>=1.34"]
+pipeline = ["dagster>=1.8"]
+tracking = ["mlflow-skinny>=2.14"]
+dev = ["pytest>=8", "httpx>=0.27", "moto[s3,sqs]>=5", "ruff>=0.5", "boto3>=1.34", "dagster>=1.8", "mlflow-skinny>=2.14"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 160
+src = ["src"]

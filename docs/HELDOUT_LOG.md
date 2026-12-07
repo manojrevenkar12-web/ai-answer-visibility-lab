@@ -1,0 +1,7 @@
+# Held-out log
+
+Held-out worlds (seeds 101–105) run once, after `configs/claims.json` is committed.
+A rerun needs `--force "<reason>"`; the reason is recorded here.
+
+| Run | Dev results | Claims | Note |
+|---|---|---|---|

@@ -1,0 +1,131 @@
+{
+  "days": 112,
+  "brands": [
+    "Northwind",
+    "Tallyhoe",
+    "Brightdesk",
+    "Cobaltio",
+    "Planwell",
+    "Questline",
+    "Ravelry Works",
+    "Sundial"
+  ],
+  "client": "Northwind",
+  "aliases": {
+    "Northwind": [
+      "Northwind PM",
+      "NW Projects"
+    ],
+    "Tallyhoe": [
+      "Tallyhoe.io"
+    ],
+    "Brightdesk": [
+      "Brightdesk Pro"
+    ],
+    "Cobaltio": [
+      "Cobalt.io"
+    ],
+    "Planwell": [
+      "Planwell Cloud"
+    ],
+    "Questline": [
+      "Questline HQ"
+    ],
+    "Ravelry Works": [
+      "Ravelry"
+    ],
+    "Sundial": [
+      "Sundial App"
+    ]
+  },
+  "confusers": {
+    "Northwind": "Northwind Traders",
+    "Sundial": "Sundial Brands"
+  },
+  "topics": [
+    "pricing",
+    "integrations",
+    "security",
+    "agile boards",
+    "gantt charts",
+    "small teams",
+    "enterprise rollout",
+    "templates",
+    "reporting",
+    "mobile app",
+    "time tracking",
+    "onboarding"
+  ],
+  "intents": [
+    "informational",
+    "comparison",
+    "transactional",
+    "troubleshooting"
+  ],
+  "personas": [
+    "IT admin",
+    "founder",
+    "project manager",
+    "marketer",
+    "student"
+  ],
+  "paraphrases": 3,
+  "embedding_dim": 32,
+  "engines": [
+    {
+      "name": "chat-assistant",
+      "usd_per_call": 0.006,
+      "updates": 2,
+      "answer_tokens": 420
+    },
+    {
+      "name": "answer-search",
+      "usd_per_call": 0.004,
+      "updates": 1,
+      "answer_tokens": 310
+    },
+    {
+      "name": "search-overview",
+      "usd_per_call": 0.003,
+      "updates": 2,
+      "answer_tokens": 180
+    }
+  ],
+  "effects": {
+    "brand_sd": 0.9,
+    "brand_topic_sd": 0.7,
+    "brand_intent_sd": 0.4,
+    "brand_persona_sd": 0.25,
+    "engine_brand_sd": 0.4,
+    "prompt_brand_sd": 0.8,
+    "version_brand_sd": 0.45,
+    "version_offset_sd": 0.35,
+    "trend_sd": 0.25,
+    "base_logit": -1.4
+  },
+  "volume": {
+    "sd": 1.1,
+    "season_amplitude": 0.35,
+    "observed_noise_sd": 0.6
+  },
+  "launches": {
+    "client": 3,
+    "competitor": 5,
+    "lift_choices": [
+      0.0,
+      0.35,
+      0.6,
+      0.9
+    ],
+    "ramp_days": 10,
+    "competitor_spillover": -0.15
+  },
+  "surface": {
+    "canonical": 0.69,
+    "alias": 0.18,
+    "typo": 0.06,
+    "possessive": 0.04,
+    "novel": 0.03,
+    "confuser_rate": 0.05
+  }
+}

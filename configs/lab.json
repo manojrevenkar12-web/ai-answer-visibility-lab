@@ -1,0 +1,6 @@
+{
+  "dev_seeds": [1, 2, 3, 4, 5],
+  "heldout_seeds": [101, 102, 103, 104, 105],
+  "shift_pts": 0.04,
+  "workers": 4
+}

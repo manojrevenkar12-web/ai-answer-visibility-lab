@@ -1,0 +1,44 @@
+{
+  "note": "The naive tracker and the platform spend the same main-panel budget: about 350 calls per engine per week. The platform also runs targeted panels around planned launches; that cost is reported separately.",
+  "designs": {
+    "naive_tracker": {
+      "panel": "naive",
+      "n_prompts": 50,
+      "calls_per_prompt_week": 7,
+      "ci": "call",
+      "change": "threshold",
+      "cause": "none",
+      "extractor": "exact",
+      "lift": "before_after"
+    },
+    "platform": {},
+    "platform_half_budget": {
+      "n_prompts": 88
+    }
+  },
+  "ablations": {
+    "exact_name_matching": {
+      "extractor": "exact"
+    },
+    "no_volume_weights": {
+      "volume_weights": false
+    },
+    "call_level_intervals": {
+      "ci": "call"
+    },
+    "cross_brand_cause_rule": {
+      "cause": "cross_brand"
+    },
+    "no_control_topics": {
+      "lift": "panel_before_after"
+    },
+    "few_prompts_many_calls": {
+      "n_prompts": 35,
+      "calls_per_prompt_week": 10,
+      "clusters": 12
+    },
+    "paired_week_changes": {
+      "change": "paired"
+    }
+  }
+}

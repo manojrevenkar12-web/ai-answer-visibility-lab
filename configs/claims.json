@@ -1,0 +1,22 @@
+{
+  "note": "Written after the dev study and before the held-out run. Each claim names the held-out metric and the bar.",
+  "claims": [
+    { "id": "level_error", "text": "The platform's weekly visibility numbers are off by at most 60% of the naive tracker's error, on the same main-panel budget", "metric": "vis_mae_pts:platform / vis_mae_pts:naive_tracker", "op": "<=", "value": 0.6 },
+    { "id": "intervals_hold", "text": "The platform's 95% intervals contain the true visibility at least 85% of the time", "metric": "ci_coverage:platform", "op": ">=", "value": 0.85 },
+    { "id": "naive_intervals_fail", "text": "Intervals computed the naive way contain the truth at most 60% of the time", "metric": "ci_coverage:naive_tracker", "op": "<=", "value": 0.6 },
+    { "id": "fewer_false_alerts", "text": "The naive tracker raises at least 10 times as many false alerts a week", "metric": "false_alerts_per_week:naive_tracker / false_alerts_per_week:platform", "op": ">=", "value": 10 },
+    { "id": "alert_precision", "text": "At least 60% of the platform's alerts are real shifts", "metric": "alert_precision:platform", "op": ">=", "value": 0.6 },
+    { "id": "alert_recall", "text": "The platform catches at least 35% of real weekly shifts of 4 points or more", "metric": "alert_recall:platform", "op": ">=", "value": 0.35 },
+    { "id": "cause_right", "text": "The platform names the cause (engine update or brand) correctly for at least 70% of real alerts", "metric": "cause_accuracy:platform", "op": ">=", "value": 0.7 },
+    { "id": "fingerprints_beat_cross_brand", "text": "Answer fingerprints name the cause better than a cross-brand rule, by at least 15 points", "metric": "cause_accuracy:platform - cause_accuracy:cross_brand_cause_rule", "op": ">=", "value": 0.15 },
+    { "id": "lift_error", "text": "Launch-lift estimates are off by at most half the naive before/after error", "metric": "lift_rmse_pts:platform / lift_rmse_pts:naive_tracker", "op": "<=", "value": 0.5 },
+    { "id": "lift_calls", "text": "The platform makes the right call on at least 60% of launches (lift, no lift, or abstain when confounded)", "metric": "lift_right_call:platform", "op": ">=", "value": 0.6 },
+    { "id": "placebo", "text": "On launches that never happened, the platform claims a lift at most 20% of the time", "metric": "placebo_false_positive:platform", "op": "<=", "value": 0.2 },
+    { "id": "exact_matching_bias", "text": "Exact-name matching understates visibility by at least 1.5 more points", "metric": "vis_bias_pts:exact_name_matching - vis_bias_pts:platform", "op": "<=", "value": -1.5 },
+    { "id": "volume_weights", "text": "Without volume weights, the topic-opportunity ranking loses at least 0.1 NDCG@5", "metric": "topic_ndcg5:platform - topic_ndcg5:no_volume_weights", "op": ">=", "value": 0.1 },
+    { "id": "topic_ranking", "text": "The platform ranks content opportunities with NDCG@5 of at least 0.85", "metric": "topic_ndcg5:platform", "op": ">=", "value": 0.85 },
+    { "id": "half_budget", "text": "At half the main-panel budget the platform is still at most 70% of the naive error", "metric": "vis_mae_pts:platform_half_budget / vis_mae_pts:naive_tracker", "op": "<=", "value": 0.7 },
+    { "id": "distinct_prompts", "text": "Spending the budget on fewer prompts asked more often gives worse weekly numbers", "metric": "vis_mae_pts:few_prompts_many_calls - vis_mae_pts:platform", "op": ">", "value": 0 },
+    { "id": "call_level_ci", "text": "Treating calls as independent raises false alerts by at least 1.5 times", "metric": "false_alerts_per_week:call_level_intervals / false_alerts_per_week:platform", "op": ">=", "value": 1.5 }
+  ]
+}
