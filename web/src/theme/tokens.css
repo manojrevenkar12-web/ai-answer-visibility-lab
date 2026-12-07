@@ -1,0 +1,24 @@
+/* Colour encodes one thing each: truth, the platform's estimate and its interval, the naive tracker, an engine update. */
+:root {
+  --ink: #1a1d29;
+  --ink-2: #4b5160;
+  --ink-3: #7d8392;
+  --paper: #f6f7f9;
+  --sheet: #ffffff;
+  --rule: #dde0e6;
+  --rule-soft: #eceef2;
+  --truth: #1a1d29;
+  --platform: #0f7c6e;
+  --band: #cfe9e4;
+  --naive: #c2571a;
+  --update: #8a8fa0;
+  --good: #1f7a4c;
+  --bad: #b4302a;
+  --font: "Figtree Variable", system-ui, sans-serif;
+  --step--1: 0.8125rem;
+  --step-0: 0.9375rem;
+  --step-1: 1.125rem;
+  --step-2: 1.5rem;
+  --step-4: 2.6rem;
+  --radius: 4px;
+}

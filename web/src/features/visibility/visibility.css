@@ -1,0 +1,27 @@
+.vis { display: grid; gap: 0.75rem; }
+.vis__head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem; align-items: baseline; }
+.seg { display: inline-flex; border: 1px solid var(--rule); border-radius: var(--radius); background: var(--sheet); }
+.seg button { border: 0; background: transparent; padding: 0.4rem 0.8rem; cursor: pointer; font-size: var(--step--1); color: var(--ink-2); }
+.seg button + button { border-left: 1px solid var(--rule); }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--sheet); font-weight: 600; }
+.vis__frame { background: var(--sheet); border: 1px solid var(--rule); border-radius: var(--radius); padding: 0.5rem; }
+.vis__frame svg { width: 100%; height: auto; display: block; }
+.grid { stroke: var(--rule-soft); }
+.tick { fill: var(--ink-3); font-size: 11px; }
+.update { stroke: var(--update); stroke-dasharray: 3 4; }
+.band { fill: var(--band); }
+.truth { fill: none; stroke: var(--truth); stroke-width: 2; stroke-dasharray: 6 4; }
+.platform { fill: none; stroke: var(--platform); stroke-width: 2.4; }
+.naive { fill: none; stroke: var(--naive); stroke-width: 1.4; opacity: 0.8; }
+.naive-dot { fill: var(--naive); stroke: var(--sheet); stroke-width: 1.5; }
+.alert { fill: var(--platform); }
+.alert--engine { fill: var(--update); }
+.cross { stroke: var(--ink-3); }
+.vis__readout { min-height: 1.5em; color: var(--ink-2); }
+.legend { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; color: var(--ink-2); }
+.sw { display: inline-block; width: 1rem; height: 0.55rem; margin-right: 0.35rem; border-radius: 2px; vertical-align: baseline; }
+.sw--truth { background: repeating-linear-gradient(90deg, var(--truth) 0 5px, transparent 5px 8px); height: 2px; vertical-align: middle; }
+.sw--platform { background: var(--platform); height: 3px; vertical-align: middle; }
+.sw--band { background: var(--band); }
+.sw--naive { background: var(--naive); height: 2px; vertical-align: middle; }
+.sw--alert { width: 0; height: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 8px solid var(--platform); border-radius: 0; }

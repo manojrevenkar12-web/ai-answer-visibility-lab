@@ -40,8 +40,9 @@ class Extractor:
                 continue
             core = s[:-2] if s.endswith("'s") else s
             for b, pats in enumerate(self.patterns):
-                if any(p.search(s) for p in pats):
-                    out[b] = True
-                elif self.mode == "alias" and len(self.brands[b]) >= 6 and SequenceMatcher(None, core, self.brands[b]).ratio() >= 0.9:
+                exact = any(p.search(s) for p in pats)
+                # typo tolerance only for longer names, where one dropped letter is still unambiguous
+                fuzzy = self.mode == "alias" and len(self.brands[b]) >= 6 and SequenceMatcher(None, core, self.brands[b]).ratio() >= 0.9
+                if exact or fuzzy:
                     out[b] = True
         return out

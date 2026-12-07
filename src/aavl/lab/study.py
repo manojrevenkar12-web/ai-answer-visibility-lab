@@ -6,7 +6,6 @@ import hashlib
 import json
 import warnings
 from concurrent.futures import ProcessPoolExecutor
-from pathlib import Path
 
 import numpy as np
 
@@ -96,6 +95,7 @@ def _metric(expr: str, s: dict) -> float:
     def term(t: str) -> float:
         k, d = t.strip().split(":")
         return s[d][k]
+
     for op in (" - ", " / "):
         if op in expr:
             a, b = expr.split(op)
@@ -124,9 +124,20 @@ def run_heldout(force: str | None) -> dict:
             held = held and _check(v2, c["and"]["op"], c["and"]["value"])
         claims.append({**c, "observed": v, "observed_and": v2, "held": held})
     dev_hash = hashlib.sha256((RESULTS / "dev.json").read_bytes()).hexdigest()[:16]
-    out = _tidy({"seeds": lab["heldout_seeds"], "summary": summary, "claims": claims, "series": worlds[0]["series"],
-                 "series_seed": worlds[0]["seed"], "worlds": [{"seed": w["seed"], "designs": w["designs"]} for w in worlds], "dev_hash": dev_hash})
+    out = _tidy(
+        {
+            "seeds": lab["heldout_seeds"],
+            "summary": summary,
+            "claims": claims,
+            "series": worlds[0]["series"],
+            "series_seed": worlds[0]["seed"],
+            "worlds": [{"seed": w["seed"], "designs": w["designs"]} for w in worlds],
+            "dev_hash": dev_hash,
+        }
+    )
     path.write_text(json.dumps(out, indent=1) + "\n")
     with (ROOT / "docs" / "HELDOUT_LOG.md").open("a") as f:
-        f.write(f"| held-out run | dev {dev_hash} | {sum(c['held'] for c in claims)}/{len(claims)} claims held | {'forced: ' + force if force else 'first run'} |\n")
+        f.write(
+            f"| held-out run | dev {dev_hash} | {sum(c['held'] for c in claims)}/{len(claims)} claims held | {'forced: ' + force if force else 'first run'} |\n"
+        )
     return out

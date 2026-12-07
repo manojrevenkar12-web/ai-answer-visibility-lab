@@ -49,7 +49,7 @@ def true_opportunity(w: World) -> np.ndarray:
 
 def score(w: World, run: Run, truth: np.ndarray | None = None, shift_pts: float = 0.04) -> dict:
     truth = truth_table(w) if truth is None else truth
-    E, W, B = truth.shape
+    E, W, _ = truth.shape
     err = run.est - truth
     cover = (np.abs(err) <= 1.96 * run.se).mean()
 
@@ -80,7 +80,9 @@ def score(w: World, run: Run, truth: np.ndarray | None = None, shift_pts: float 
     missing = 1 - len(est_l) / len(real_l) if real_l else 0.0
     sq = [(li.estimate - t) ** 2 for li, t in est_l]
     covered = [li.lo <= t <= li.hi for li, t in est_l]
-    sign_ok = [(abs(t) < 0.005 and li.lo <= 0 <= li.hi) or (abs(t) >= 0.005 and np.sign(li.estimate) == np.sign(t) and not (li.lo <= 0 <= li.hi)) for li, t in est_l]
+    sign_ok = [
+        (abs(t) < 0.005 and li.lo <= 0 <= li.hi) or (abs(t) >= 0.005 and np.sign(li.estimate) == np.sign(t) and not (li.lo <= 0 <= li.hi)) for li, t in est_l
+    ]
     plac = [li for li, _ in lift_rows if li.placebo and li.estimate is not None and not li.confounded]
     placebo_fp = np.mean([not (li.lo <= 0 <= li.hi) for li in plac]) if plac else None
 

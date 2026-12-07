@@ -1,0 +1,56 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  lab:
+    runs-on: ubuntu-latest
+    env:
+      MLFLOW_DISABLE_AGENT_HINT: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13", cache: pip }
+      - run: pip install -e ".[dev]"
+      - run: ruff check src tests && ruff format --check src tests
+      - run: pytest -q
+      - name: README and console data are generated, not hand-edited
+        run: cd src && python -m aavl.cli readme && git diff --exit-code ../README.md ../web/public/data/report.json
+      - name: Held-out refuses a second run
+        run: cd src && ! python -m aavl.cli heldout
+
+  reproduce-dev:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13", cache: pip }
+      - run: pip install -e .
+      - name: Dev study reproduces byte for byte
+        run: cd src && python -m aavl.cli dev && git diff --exit-code ../results/dev.json
+
+  web:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: web } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: web/package-lock.json }
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+
+  service-image:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t aavl .
+      - name: API answers
+        run: |
+          docker run -d -p 8080:8080 aavl
+          for i in $(seq 1 30); do curl -sf localhost:8080/health && break; sleep 2; done
+          curl -sf "localhost:8080/visibility?seed=1" | grep -q '"estimate"'
+          curl -sf localhost:8080/metrics | grep -q 'aavl_runs_total 1'

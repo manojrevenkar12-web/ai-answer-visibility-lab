@@ -25,3 +25,6 @@ testpaths = ["tests"]
 [tool.ruff]
 line-length = 160
 src = ["src"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B", "UP", "SIM"]

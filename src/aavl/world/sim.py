@@ -64,27 +64,24 @@ class World:
         self.engines: list[dict] = c["engines"]
         self.days: int = c["days"]
         self.weeks: int = self.days // 7
-        B, T, I, R, E = len(self.brands), len(self.topics), len(self.intents), len(self.personas), len(self.engines)
+        B, T, NI, R, E = len(self.brands), len(self.topics), len(self.intents), len(self.personas), len(self.engines)
         self.B, self.T, self.E = B, T, E
 
         # prompt universe: topic x intent x persona x paraphrase
-        grid = [(t, i, r, k) for t in range(T) for i in range(I) for r in range(R) for k in range(c["paraphrases"])]
+        grid = [(t, i, r, k) for t in range(T) for i in range(NI) for r in range(R) for k in range(c["paraphrases"])]
         self.topic = np.array([g[0] for g in grid])
         self.intent = np.array([g[1] for g in grid])
         self.persona = np.array([g[2] for g in grid])
         self.P = len(grid)
-        self.texts = [
-            INTENT_TEMPLATES[self.intents[i]][k % 3].format(t=self.topics[t]) + f" as a {self.personas[r]}"
-            for t, i, r, k in grid
-        ]
+        self.texts = [INTENT_TEMPLATES[self.intents[i]][k % 3].format(t=self.topics[t]) + f" as a {self.personas[r]}" for t, i, r, k in grid]
         D = c["embedding_dim"]
-        tc, ic, rc = rng.normal(size=(T, D)), rng.normal(size=(I, D)), rng.normal(size=(R, D))
+        tc, ic, rc = rng.normal(size=(T, D)), rng.normal(size=(NI, D)), rng.normal(size=(R, D))
         self.embedding = tc[self.topic] + 0.6 * ic[self.intent] + 0.4 * rc[self.persona] + 0.5 * rng.normal(size=(self.P, D))
 
         ef = c["effects"]
         brand = rng.normal(0, ef["brand_sd"], B)
         brand_topic = rng.normal(0, ef["brand_topic_sd"], (T, B))
-        brand_intent = rng.normal(0, ef["brand_intent_sd"], (I, B))
+        brand_intent = rng.normal(0, ef["brand_intent_sd"], (NI, B))
         brand_persona = rng.normal(0, ef["brand_persona_sd"], (R, B))
         engine_brand = rng.normal(0, ef["engine_brand_sd"], (E, B))
         prompt_brand = rng.normal(0, ef["prompt_brand_sd"], (self.P, B))
@@ -97,7 +94,7 @@ class World:
         self.version_shift: list[np.ndarray] = []
         self.version_offset: list[np.ndarray] = []
         self.version_tokens: list[np.ndarray] = []
-        for e, eng in enumerate(self.engines):
+        for eng in self.engines:
             n = eng["updates"]
             days = sorted(int(d) for d in rng.choice(np.arange(16, self.days - 16, 7), size=n, replace=False) + rng.integers(0, 7, n))
             self.update_days.append(days)
@@ -124,7 +121,9 @@ class World:
             self.launches.append(Launch(self.client, int(t), int(rng.integers(35, self.days - 35)), float(rng.choice(L["lift_choices"]))))
         others = [b for b in range(B) if b != self.client]
         for _ in range(L["competitor"]):
-            self.launches.append(Launch(int(rng.choice(others)), int(rng.integers(T)), int(rng.integers(14, self.days - 14)), float(rng.choice(L["lift_choices"][1:]))))
+            self.launches.append(
+                Launch(int(rng.choice(others)), int(rng.integers(T)), int(rng.integers(14, self.days - 14)), float(rng.choice(L["lift_choices"][1:])))
+            )
         self.ramp = L["ramp_days"]
         self.spill = L["competitor_spillover"]
         self.surface = c["surface"]
@@ -206,7 +205,7 @@ class World:
                 forms.append(name + "'s")
             else:
                 forms.append(name[:4].upper() + " suite")  # a nickname no alias table has yet
-        for brand, confuser in self.confusers.items():
+        for confuser in self.confusers.values():
             if r.random() < s["confuser_rate"]:
                 forms.append(confuser)
         r.shuffle(forms)
